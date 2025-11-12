@@ -1,0 +1,46 @@
+
+import heapq
+
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+class Solution:
+    def mergeKLists(self, lists):
+        heap = []
+        # Push the first node of each list into the heap
+        for i, node in enumerate(lists):
+            if node:
+                heapq.heappush(heap, (node.val, i, node))
+
+        dummy = ListNode(0)
+        current = dummy
+        while heap:
+            val, i, node = heapq.heappop(heap)
+            current.next = node
+            current = current.next
+            if node.next:
+                heapq.heappush(heap, (node.next.val, i, node.next))
+        return dummy.next
+def build_linked_lists(lists):
+    def build(lst):
+        dummy = ListNode(0)
+        curr = dummy
+        for v in lst:
+            curr.next = ListNode(v)
+            curr = curr.next
+        return dummy.next
+    return [build(lst) for lst in lists]
+def print_linked_list(head):
+    result = []
+    while head:
+        result.append(head.val)
+        head = head.next
+    print(result)
+if __name__ == "__main__":
+    lists = build_linked_lists([[1, 2, 4], [1, 6, 4], [2, 7]])
+    sol = Solution()
+    merged = sol.mergeKLists(lists)
+    print("Merged Sorted List:")
+    print_linked_list(merged)
+    
